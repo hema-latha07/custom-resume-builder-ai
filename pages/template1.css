@@ -1,0 +1,146 @@
+/* src/pages/template1.css */
+/* This controls the colors, layout, and styling of the Template 1 resume document. */
+.template-1-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%; 
+  font-family: 'Arial', sans-serif;
+  color: #333;
+  background-color: white; 
+}
+
+/* --- Header Section (Top) --- */
+.t1-header-container {
+  background-color: #345c71; /* Dark blue/teal */
+  color: white;
+  padding: 30px 40px;
+  display: flex;
+  position: relative;
+  /* Simulating the curve on the right edge */
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 90% 100%, 0 100%);
+  margin-bottom: 20px;
+}
+
+.header-text {
+    flex-grow: 1;
+}
+
+.t1-name {
+  font-size: 2.5em;
+  margin: 0;
+  font-weight: bold;
+}
+
+.t1-title {
+  font-size: 1.2em;
+  margin-top: 5px;
+  color: #a8dadc; /* Light accent color */
+}
+
+.t1-profile-pic-placeholder {
+  width: 120px;
+  height: 120px;
+  background-color: #5587a3; 
+  border-radius: 50%;
+  border: 5px solid white;
+  position: absolute;
+  right: 20px; 
+  top: 10px;
+  /* Add image styling here if needed */
+}
+
+/* --- Main Content Area --- */
+.t1-main-content {
+  display: flex;
+  flex: 1;
+}
+
+/* LEFT COLUMN: Sidebar */
+.t1-sidebar {
+  width: 35%;
+  background-color: #4b7d95; /* Medium blue/teal background */
+  color: white;
+  padding: 20px 0 20px 20px;
+}
+
+/* RIGHT COLUMN: Main Body */
+.t1-body {
+  width: 65%;
+  background-color: white;
+  color: #333;
+  padding: 20px 40px;
+}
+
+.t1-section {
+  margin-bottom: 25px;
+  padding-right: 20px; /* Space for the right column content */
+}
+
+/* Section Headings */
+.t1-section-title {
+  font-size: 1.3em;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #a8dadc; /* Light accent underline */
+}
+
+.t1-right-title {
+  color: #345c71; /* Dark blue title for the right column */
+  border-bottom-color: #345c71;
+  padding-left: 20px;
+  /* Simulating the icon by pushing text over */
+  position: relative;
+}
+
+/* Contact Section */
+.t1-contact-item {
+  margin-bottom: 8px;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+/* Lists (Language, Skills) */
+.t1-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.t1-list li {
+  font-size: 0.95em;
+  margin-bottom: 5px;
+}
+
+/* Hobbies Section (Icons) */
+.t1-hobbies-icons {
+    display: flex;
+    justify-content: space-between;
+    padding-right: 20px;
+    font-size: 2em; /* Makes emojis/icons large */
+    margin-top: 10px;
+}
+
+/* Content Text (Profile, Education, Experience) */
+.t1-content {
+  font-size: 0.9em;
+  line-height: 1.5;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+/* Apply white-space to preserve formatting for multi-line inputs */
+.t1-pre-formatted {
+    white-space: pre-wrap; 
+}
+
+/* Footer */
+.t1-footer {
+    width: 100%;
+    background-color: #345c71;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 0.8em;
+}

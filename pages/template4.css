@@ -1,0 +1,195 @@
+/* src/pages/template4.css */
+
+/* --- General Layout for Template 4 --- */
+.template-4-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100%; 
+  font-family: 'Open Sans', sans-serif; /* A clean, modern sans-serif font */
+  color: #333;
+  background-color: white; 
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  line-height: 1.4;
+  position: relative;
+  overflow: hidden; /* For the subtle background pattern */
+}
+
+/* --- Background Pattern (Subtle Grey Curve/Wave) --- */
+.template-4-layout::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f8f8f8; /* Light grey background */
+  /* This creates the subtle curved shape on the right side of the page */
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 95% 100%, 0 100%);
+  z-index: 0; /* Ensures content is above */
+}
+
+.t4-sidebar, .t4-main-content {
+    position: relative; /* Ensure content appears above the background effect */
+    z-index: 1;
+}
+
+/* --- Left Sidebar --- */
+.t4-sidebar {
+  width: 35%;
+  background-color: transparent; /* Blends with the light background */
+  color: #555;
+  padding: 30px 20px 30px 40px; 
+}
+
+.t4-profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: #e0e0e0; /* Placeholder background */
+  margin: 0 auto 30px;
+  border: 2px solid #ccc;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  background-image: url('https://i.imgur.com/g8vBw0N.jpg'); /* Example image, replace */
+  background-size: cover;
+  background-position: center;
+}
+
+.t4-section {
+  margin-bottom: 30px;
+}
+
+.t4-sidebar-title {
+  font-size: 1em;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #eee;
+}
+
+.t4-contact-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.9em;
+  color: #666;
+}
+.t4-contact-item svg { /* If you use actual SVG icons */
+    margin-right: 10px;
+    color: #888;
+}
+.t4-contact-item a {
+    color: #666;
+    text-decoration: none;
+}
+.t4-contact-item a:hover {
+    text-decoration: underline;
+}
+
+.t4-education-item {
+    font-size: 0.9em;
+    margin-bottom: 8px;
+    white-space: pre-wrap; /* Preserve line breaks */
+    color: #666;
+}
+
+.t4-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.t4-list li {
+  font-size: 0.9em;
+  margin-bottom: 5px;
+  color: #666;
+}
+
+
+/* --- Right Main Content --- */
+.t4-main-content {
+  width: 65%;
+  padding: 30px 40px;
+}
+
+/* Header (Name and Job Title) */
+.t4-header {
+  margin-bottom: 40px;
+}
+
+.t4-name {
+  font-size: 2.5em;
+  font-weight: 700;
+  margin: 0;
+  color: #333;
+  letter-spacing: 2px; /* For the "MARY ROBERTSON" look */
+  text-transform: uppercase;
+}
+
+.t4-job-title {
+  font-size: 1.2em;
+  margin-top: 5px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.t4-main-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.t4-text-content {
+  font-size: 0.95em;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: #555;
+}
+
+/* Work Experience */
+.t4-experience-item {
+  margin-bottom: 25px;
+}
+
+.t4-exp-header {
+  font-size: 1em;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+.t4-exp-header strong {
+  font-weight: 600;
+  color: #333;
+}
+
+.t4-exp-date {
+    font-style: italic;
+    color: #777;
+}
+
+.t4-exp-bullets {
+  list-style: none; 
+  padding: 0;
+  margin: 0;
+}
+
+.t4-exp-bullets li {
+  font-size: 0.9em;
+  margin-bottom: 5px;
+  padding-left: 15px; 
+  position: relative;
+  color: #666;
+}
+
+.t4-exp-bullets li::before {
+  content: '•'; 
+  position: absolute;
+  left: 0;
+  color: #888;
+}

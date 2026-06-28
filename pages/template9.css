@@ -1,0 +1,167 @@
+/* src/pages/template9.css */
+
+/* --- Configuration Variables --- */
+:root {
+  --t9-text-dark: #333;
+  --t9-text-medium: #555;
+  --t9-text-light: #777;
+  --t9-border-color: #ccc;
+  --t9-font-serif: 'Times New Roman', serif; /* Classic, professional font */
+  --t9-font-sans: Arial, sans-serif;
+}
+
+/* --- General Layout --- */
+.template-9-layout {
+  width: 100%;
+  min-height: 100%; 
+  font-family: var(--t9-font-sans);
+  color: var(--t9-text-dark);
+  background-color: white; 
+  line-height: 1.4;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 50px 70px; /* Padding on all sides */
+}
+
+/* --- Header (Name and Contact) --- */
+.t9-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.t9-name {
+  font-size: 2.5em;
+  font-weight: 400; /* Medium weight */
+  letter-spacing: 3px;
+  margin: 0;
+  color: var(--t9-text-dark);
+}
+
+.t9-job-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin: 5px 0 15px 0;
+  color: var(--t9-text-medium);
+}
+
+/* Contact Details */
+.t9-contact {
+  font-size: 0.9em;
+  color: var(--t9-text-light);
+}
+.t9-contact-item {
+  margin: 0 5px;
+}
+.t9-contact-separator {
+  color: var(--t9-border-color);
+  font-weight: 300;
+}
+
+/* --- Separator Rule --- */
+.t9-rule-large {
+  border-top: 1px solid var(--t9-border-color);
+  margin-bottom: 30px;
+}
+
+/* --- Section Titles --- */
+.t9-section {
+  margin-bottom: 35px;
+}
+
+.t9-section-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--t9-text-dark);
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--t9-text-dark); /* Stronger line under title */
+}
+
+/* --- Summary --- */
+.t9-summary-content {
+  font-size: 0.95em;
+  line-height: 1.6;
+  color: var(--t9-text-medium);
+}
+
+/* --- Work Experience --- */
+.t9-experience-item {
+  margin-bottom: 20px;
+}
+
+.t9-exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3px;
+  font-size: 1em;
+}
+.t9-exp-company {
+  font-weight: 500;
+  color: var(--t9-text-dark);
+}
+.t9-exp-date {
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--t9-text-light);
+}
+
+.t9-exp-title {
+  font-size: 1em;
+  font-weight: bold;
+  color: var(--t9-text-medium);
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.t9-exp-bullets {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0;
+  font-size: 0.95em;
+  color: var(--t9-text-medium);
+}
+.t9-exp-bullets li {
+  margin-bottom: 5px;
+}
+
+/* --- Education --- */
+.t9-education-item {
+  margin-bottom: 15px;
+}
+.t9-edu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 1em;
+}
+.t9-edu-degree-location {
+  font-weight: 500;
+  color: var(--t9-text-dark);
+}
+.t9-edu-years {
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--t9-text-light);
+}
+.t9-edu-university {
+  font-size: 1em;
+  font-weight: bold;
+  color: var(--t9-text-medium);
+  margin-top: 3px;
+  margin-bottom: 0;
+}
+
+/* --- Skills & Expertise --- */
+.t9-skills-row {
+  display: flex;
+  justify-content: flex-start; /* Aligns skills to the left */
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.t9-skill-item {
+  flex: 0 0 33.333%; /* Creates 3 columns */
+  font-size: 0.95em;
+  color: var(--t9-text-medium);
+  margin-bottom: 5px;
+}

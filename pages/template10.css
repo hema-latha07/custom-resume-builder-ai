@@ -1,0 +1,177 @@
+/* src/pages/template10.css */
+
+/* --- Configuration Variables --- */
+:root {
+  --t10-text-dark: #333; /* For name and section titles */
+  --t10-text-medium: #555; /* For body text */
+  --t10-text-light: #888; /* For dates and minor text */
+  --t10-line-color: #ddd; /* Subtle separating line */
+  --t10-accent-color: #000; /* Use black for section titles */
+  --t10-font-serif: 'Times New Roman', serif;
+  --t10-font-sans: Arial, sans-serif;
+}
+
+/* --- General Layout --- */
+.template-10-layout {
+  width: 100%;
+  min-height: 100%; 
+  font-family: var(--t10-font-serif);
+  color: var(--t10-text-medium);
+  background-color: white; 
+  line-height: 1.5;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 50px 70px; 
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Name Header (Full Width) --- */
+.t10-name-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--t10-text-dark);
+}
+.t10-name-header h1 {
+  font-size: 2.5em;
+  font-weight: 400;
+  letter-spacing: 3px;
+  margin: 0;
+  color: var(--t10-text-dark);
+}
+
+/* --- Content Grid (Two Columns) --- */
+.t10-content-grid {
+  display: grid;
+  grid-template-columns: 35% 65%; /* Left column smaller, right column larger */
+  gap: 30px;
+}
+
+.t10-left-column {
+  padding-right: 20px;
+  border-right: 1px solid var(--t10-line-color);
+}
+.t10-right-column {
+  padding-left: 20px;
+}
+
+/* --- Section Titles --- */
+.t10-section {
+  margin-bottom: 30px;
+}
+.t10-section-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--t10-accent-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--t10-line-color);
+}
+
+/* --- Contact Section (Left) --- */
+.t10-contact-item {
+  font-size: 0.95em;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  line-height: 1.4;
+}
+.t10-icon {
+  margin-right: 10px;
+  font-size: 1.1em;
+  color: var(--t10-text-dark);
+  line-height: 1; /* For better vertical alignment of icon/emoji */
+}
+
+/* --- Education Section (Left) --- */
+.t10-edu-item {
+  margin-bottom: 15px;
+}
+.t10-edu-university {
+  font-weight: bold;
+  font-size: 1em;
+  color: var(--t10-text-dark);
+  margin: 0;
+}
+.t10-edu-degree {
+  font-size: 0.95em;
+  font-style: italic;
+  margin: 3px 0;
+}
+.t10-edu-years {
+  font-size: 0.9em;
+  color: var(--t10-text-light);
+  margin: 0;
+}
+
+/* --- Skills Section (Left) --- */
+.t10-skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.95em;
+}
+.t10-skills-list li {
+  margin-bottom: 6px;
+  display: flex;
+  align-items: flex-start;
+  color: var(--t10-text-dark);
+}
+.t10-bullet {
+  color: var(--t10-text-dark);
+  font-weight: bold;
+  margin-right: 10px;
+  font-size: 0.8em;
+  line-height: 1.5;
+}
+
+/* --- Certification Section (Left) --- */
+.t10-cert-item {
+  margin-bottom: 15px;
+}
+.t10-cert-years {
+  font-size: 0.9em;
+  color: var(--t10-text-light);
+  margin: 0;
+}
+.t10-cert-title {
+  font-weight: bold;
+  font-size: 1em;
+  color: var(--t10-text-dark);
+  margin: 3px 0;
+}
+.t10-cert-institution {
+  font-size: 0.95em;
+  margin: 0;
+}
+
+/* --- About Me (Right) --- */
+.t10-about-content {
+  font-size: 0.95em;
+  color: var(--t10-text-medium);
+}
+
+/* --- Work Experience (Right) --- */
+.t10-experience-item {
+  margin-bottom: 25px;
+}
+.t10-exp-title {
+  font-weight: bold;
+  font-size: 1.1em;
+  color: var(--t10-text-dark);
+  margin: 0;
+  text-transform: uppercase;
+}
+.t10-exp-company {
+  font-size: 1em;
+  font-weight: 500;
+  color: var(--t10-text-dark);
+  margin: 3px 0 10px 0;
+}
+.t10-exp-details {
+  font-size: 0.95em;
+  color: var(--t10-text-medium);
+  white-space: pre-wrap; /* Keeps line breaks from the data structure */
+}

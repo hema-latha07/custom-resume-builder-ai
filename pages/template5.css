@@ -1,0 +1,292 @@
+/* src/pages/template5.css */
+
+/* --- General Layout for Template 5 --- */
+.template-5-layout {
+  display: grid;
+  /* Defining the layout areas precisely */
+  grid-template-areas: 
+    "sidebar header"
+    "sidebar content"
+    "footer footer";
+  /* Sidebar is 35%, Content is 65% */
+  grid-template-columns: 35% 65%;
+  grid-template-rows: 150px 1fr auto; /* Fixed height for the header row to contain name/title */
+  width: 100%;
+  min-height: 100%; 
+  font-family: 'Arial', sans-serif; 
+  color: #333;
+  background-color: white; 
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Blue Wave Background Effects --- */
+/* The main wave shape on the left */
+.t5-wave-side {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #007bff; /* Primary Blue Color */
+    /* This creates the main blue area that covers the sidebar and extends into the center */
+    clip-path: polygon(0 0, 40% 0, 40% 100%, 0 100%);
+    z-index: 1;
+}
+
+/* The secondary diagonal wave that cuts the header, creating the white space */
+.t5-wave-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background-color: white; /* Use white to create the cut effect */
+    /* The critical diagonal cut that aligns with the name/title */
+    clip-path: polygon(100% 0, 100% 100%, 35% 100%, 75% 0);
+    z-index: 2; /* Sits over the main blue background */
+}
+
+
+/* --- Header Section (Contains Name and Title) --- */
+.t5-header-name {
+    grid-area: header;
+    padding: 30px 40px 10px 0; /* Adjusted padding to push content right */
+    text-align: right;
+    z-index: 3; /* Sits on top of both waves */
+    background-color: transparent; 
+}
+
+.t5-name {
+    font-size: 2.2em;
+    font-weight: bold;
+    margin: 0;
+    color: #007bff; /* Primary Blue */
+}
+
+.t5-job-title {
+    font-size: 1.1em;
+    margin-top: 5px;
+    color: #555;
+    letter-spacing: 1px;
+}
+
+/* --- Left Sidebar (Must sit on top of the blue wave) --- */
+.t5-sidebar {
+    grid-area: sidebar;
+    padding: 20px 20px 20px 40px;
+    color: white; /* Text color is white on the blue background */
+    z-index: 5; 
+}
+
+/* Profile Picture - Centered within the sidebar area */
+.t5-profile-circle {
+    /* Center the circle horizontally within its padding */
+    margin-left: auto;
+    margin-right: auto; 
+    margin-top: 10px;
+    margin-bottom: 30px;
+    
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: white;
+    border: 3px solid white; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.t5-profile-pic {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background-image: url('https://i.imgur.com/g8vBw0N.jpg'); /* Example image, replace */
+    background-size: cover;
+    background-position: center;
+}
+
+.t5-section {
+    margin-top: 20px;
+}
+
+.t5-sidebar-title {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: white;
+    background-color: transparent; 
+    padding: 0;
+    margin: 0 0 15px 0; 
+    border-bottom: 2px solid white; 
+    padding-bottom: 5px;
+    text-transform: uppercase;
+}
+.t5-sidebar-title-invisible {
+    display: none;
+}
+
+/* Contact */
+.t5-contact-item {
+    display: flex;
+    align-items: flex-start; 
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    color: white; /* White text */
+}
+.t5-contact-item span {
+    margin-right: 10px;
+    color: white; /* White icons */
+    font-size: 1.1em;
+    width: 18px; 
+    text-align: center;
+}
+
+/* Skills */
+.t5-skills-list {
+    list-style: none;
+    padding: 0;
+}
+.t5-skills-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+}
+.t5-skill-dots {
+    display: flex;
+    gap: 5px;
+}
+.t5-skill-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid white;
+}
+.t5-skill-dots span.filled {
+    background-color: white;
+}
+.t5-skill-dots span.empty {
+    background-color: transparent;
+}
+
+/* Hobbies */
+.t5-hobbies-text {
+    font-size: 0.9em;
+    color: white;
+}
+
+
+/* --- Right Main Content --- */
+.t5-main-content {
+    grid-area: content;
+    /* Reduced horizontal padding to allow titles to flow further left */
+    padding: 10px 40px 40px 10px; 
+    z-index: 2; 
+    background-color: white; 
+}
+
+/* Main Section Title Box (ABOUT ME, EDUCATION, EXPERIENCE) */
+.t5-main-title-box {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: white;
+    background-color: #007bff;
+    padding: 10px 20px;
+    border-radius: 20px; /* Highly rounded ends */
+    display: inline-block;
+    margin-bottom: 25px;
+    /* Create the sharp point on the left edge */
+    clip-path: polygon(5% 0, 100% 0, 100% 100%, 5% 100%, 0% 50%);
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+.t5-text-content {
+    font-size: 0.95em;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+/* Timeline Styling (Education, Experience) */
+.t5-timeline {
+    position: relative;
+    padding-left: 50px;
+}
+
+.t5-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 5px; /* Adjust line position */
+    width: 2px;
+    height: 100%;
+    background-color: #ccc; 
+}
+
+.t5-timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+/* Timeline Dates (The vertical dates on the left) */
+.t5-timeline-date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; 
+    width: 40px; 
+    text-align: right;
+    font-weight: bold;
+    font-size: 0.85em;
+    color: #555;
+    flex-shrink: 0;
+    position: absolute;
+    left: -45px; 
+    top: 0;
+    line-height: 1.2; /* Tighten line height for dates */
+}
+
+.t5-timeline-content {
+    padding-left: 20px;
+}
+
+/* Timeline Dots (The blue circles on the gray line) */
+.t5-timeline-item::before {
+    content: '';
+    position: absolute;
+    top: 5px; 
+    left: 4px; 
+    width: 15px; 
+    height: 15px;
+    border-radius: 50%;
+    background-color: #007bff; 
+    border: 2px solid white; /* White border creates a gap effect */
+    z-index: 10;
+}
+
+.t5-timeline-title {
+    font-weight: bold;
+    font-size: 1em;
+    margin: 0 0 5px;
+    color: #333;
+}
+
+.t5-timeline-description {
+    font-size: 0.9em;
+    line-height: 1.5;
+    color: #666;
+}
+
+
+/* --- Footer --- */
+.t5-footer {
+    grid-area: footer;
+    background-color: #007bff;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 0.8em;
+    z-index: 5;
+}

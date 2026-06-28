@@ -1,0 +1,266 @@
+/* src/pages/template6.css */
+
+/* --- Configuration Variables --- */
+:root {
+  --t6-primary-color: #2c5f49; /* Dark Green/Teal */
+  --t6-secondary-color: #e0f2d9; /* Light Green/Cream */
+  --t6-accent-color: #5d8c78; /* Mid Green - used for skills/education titles */
+  --t6-text-color: #333;
+}
+
+/* --- General Layout --- */
+.template-6-layout {
+  display: grid;
+  grid-template-areas: 
+    "header-left header-right"
+    "left-content right-content";
+  
+  grid-template-columns: 40% 60%;
+  /* Reduced height to pull elements up, giving more vertical space */
+  grid-template-rows: 200px 1fr; 
+  
+  width: 100%;
+  min-height: 100%; 
+  font-family: 'Open Sans', sans-serif;
+  color: var(--t6-text-color);
+  background-color: white; 
+  line-height: 1.4;
+  position: relative;
+}
+
+/* --- Top Left: Name and Job Title Header (No major change) --- */
+.t6-header {
+  grid-area: header-left;
+  padding: 40px 0 0 40px;
+  background-color: white;
+  z-index: 3;
+}
+.t6-name-large {
+  font-size: 3.5em;
+  font-weight: 700;
+  margin: 0;
+  color: var(--t6-primary-color);
+  line-height: 1;
+}
+.t6-name-small {
+  font-size: 2.2em;
+  font-weight: 400;
+  margin: 0;
+  color: var(--t6-text-color);
+  line-height: 1.1;
+}
+.t6-job-title {
+  font-size: 1.1em;
+  margin-top: 5px;
+  color: var(--t6-primary-color);
+}
+
+/* --- Top Right: Profile Image Container (No major change) --- */
+.t6-image-circle-container {
+  grid-area: header-right;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-right: 40px;
+  padding-top: 40px;
+  background-color: white;
+  z-index: 3;
+}
+.t6-image-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid var(--t6-primary-color);
+  background-color: #eee;
+  clip-path: polygon(50% 0%, 100% 0, 100% 75%, 50% 100%, 0 75%, 0 0);
+  background-image: url('https://i.imgur.com/g8vBw0N.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* --- 'About Me' Box (The crucial, overlapping middle rectangle) --- */
+.t6-about-me-box {
+  position: absolute;
+  /* FINAL TWEAK: Moved slightly higher to better align with the job title */
+  top: 140px; 
+  left: 0;
+  
+  /* Retain correct width for overlap */
+  width: calc(40% + 150px); 
+  
+  background-color: var(--t6-secondary-color);
+  padding: 20px 20px 20px 40px;
+  
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+  z-index: 2;
+}
+
+.t6-about-me-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--t6-primary-color);
+  margin-bottom: 10px;
+}
+.t6-about-me-content {
+  font-size: 0.95em;
+  line-height: 1.6;
+  color: var(--t6-text-color);
+}
+
+/* --- LEFT COLUMN: Skills, Education, Language, Contact --- */
+.t6-left-column {
+  grid-area: left-content;
+  
+  /* FINAL TWEAK: Decreased top padding significantly to move the content UP */
+  padding: 20px 20px 40px 40px; 
+  background-color: var(--t6-secondary-color);
+  z-index: 1; 
+}
+
+.t6-section {
+  margin-bottom: 25px;
+}
+.t6-section-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: white;
+  background-color: var(--t6-accent-color);
+  padding: 5px 10px;
+  margin-bottom: 15px;
+}
+/* Skills list details (same as before) */
+.t6-skills-list {
+  list-style: none;
+  padding: 0;
+}
+.t6-skills-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9em;
+  padding: 4px 0;
+  color: var(--t6-text-color);
+}
+.t6-skill-percent {
+  font-weight: bold;
+  color: var(--t6-primary-color);
+}
+/* Education details (same as before) */
+.t6-education-item {
+  font-size: 0.9em;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  color: var(--t6-text-color);
+  white-space: pre-wrap;
+}
+/* Language circles and grid (same as before) */
+.t6-language-grid {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.t6-language-item {
+  text-align: center;
+  width: 30%;
+}
+.t6-lang-name {
+  font-size: 0.8em;
+  margin-top: 5px;
+  font-weight: bold;
+  color: var(--t6-primary-color);
+}
+.t6-lang-circle {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+}
+.t6-lang-circle-svg {
+  transform: rotate(-90deg);
+}
+.t6-circle-bg {
+  fill: none;
+  stroke: #ccc;
+  stroke-width: 3.8;
+}
+.t6-circle-fill {
+  fill: none;
+  stroke: var(--t6-primary-color);
+  stroke-width: 3.8;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.5s ease;
+}
+.t6-circle-text {
+  fill: var(--t6-primary-color);
+  font-size: 0.4em;
+  font-weight: bold;
+  text-anchor: middle;
+  transform: translateY(0.25em);
+}
+/* Contact details (same as before) */
+.t6-contact p {
+  font-size: 0.9em;
+  color: var(--t6-text-color);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+}
+.t6-contact span {
+  font-size: 1.1em;
+  color: var(--t6-primary-color);
+  margin-right: 10px;
+  width: 18px;
+  text-align: center;
+}
+
+
+/* --- RIGHT COLUMN: Experience --- */
+.t6-right-column {
+  grid-area: right-content;
+  /* FINAL TWEAK: Decreased top padding to move the content UP and align with the left column */
+  padding: 20px 40px 40px 20px; 
+  background-color: white;
+  z-index: 1;
+}
+
+.t6-professional-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--t6-primary-color);
+  margin-bottom: 25px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--t6-primary-color);
+}
+/* Experience items (same as before) */
+.t6-experience-item {
+  margin-bottom: 30px;
+}
+.t6-exp-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  margin-bottom: 2px;
+  color: var(--t6-primary-color);
+}
+.t6-exp-company-date {
+  font-size: 0.9em;
+  font-style: italic;
+  color: #777;
+  margin-bottom: 10px;
+}
+.t6-exp-bullets {
+  list-style: none;
+  padding-left: 15px;
+  margin: 0;
+}
+.t6-exp-bullets li {
+  font-size: 0.9em;
+  line-height: 1.5;
+  margin-bottom: 5px;
+  color: var(--t6-text-color);
+  position: relative;
+}
+.t6-exp-bullets li::before {
+  content: '•';
+  position: absolute;
+  left: -15px;
+  color: var(--t6-primary-color);
+  font-weight: bold;
+}

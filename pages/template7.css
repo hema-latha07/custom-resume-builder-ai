@@ -1,0 +1,234 @@
+/* src/pages/template7.css */
+
+/* --- Configuration Variables --- */
+:root {
+  --t7-dark-gray: #4a4a4a; 
+  --t7-medium-gray: #7d7d7d; 
+  --t7-text-color: #333;
+  --t7-line-color: #4a4a4a;
+}
+
+/* --- General Layout --- */
+.template-7-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr; /* Fixed width left column */
+  width: 100%;
+  min-height: 100%; 
+  font-family: Arial, sans-serif;
+  color: var(--t7-text-color);
+  background-color: white; 
+  line-height: 1.4;
+  position: relative;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- LEFT COLUMN: Image, About Me, Skills, Contact --- */
+.t7-left-column {
+  background-color: white; /* Start with white */
+  z-index: 2;
+  position: relative;
+  padding-bottom: 30px; 
+}
+
+/* Image and initial header background */
+.t7-image-container {
+  width: 100%;
+  height: 150px; /* Space for the top of the image */
+  background-color: var(--t7-dark-gray);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 20px;
+}
+
+.t7-image-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid white;
+  background-color: #eee;
+  
+  /* Placeholder image styles */
+  background-image: url('https://i.imgur.com/vH3N5hW.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Left Column Sections (About Me, Skills, Contact) */
+.t7-section {
+  position: relative;
+}
+
+/* Dark Header Box (About Me, Skills, Contact Me) */
+.t7-header-box {
+  background-color: var(--t7-dark-gray);
+  color: white;
+  font-size: 1.2em;
+  font-weight: bold;
+  padding: 10px 0 10px 40px;
+  position: relative;
+  margin-top: -10px; /* Pulls up slightly to hide the section break */
+}
+.t7-header-box::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background-color: inherit;
+  /* Creates the diagonal cut at the bottom of the dark box */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 0);
+  z-index: 3;
+}
+
+/* Content Area for Left Column Sections */
+.t7-content-box {
+  background-color: var(--t7-medium-gray);
+  color: white;
+  padding: 20px 40px 30px 40px;
+  font-size: 0.95em;
+  line-height: 1.6;
+  margin-top: -10px; /* Pulls up to cover the curve from the header box */
+  position: relative;
+  z-index: 1;
+}
+
+/* Skills List */
+.t7-skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.t7-skills-list li {
+  margin-bottom: 5px;
+  padding-left: 10px;
+  position: relative;
+}
+.t7-skills-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+/* Contact List */
+.t7-contact-list p {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.t7-contact-list span {
+  font-size: 1.1em;
+  margin-right: 10px;
+  width: 20px;
+  text-align: center;
+}
+
+/* --- RIGHT COLUMN: Name, Education, Experience --- */
+.t7-right-column {
+  background-color: white;
+  padding: 50px 40px 40px 40px;
+  z-index: 1;
+}
+
+/* Name and Title Header */
+.t7-header {
+  margin-bottom: 40px;
+}
+.t7-name {
+  font-size: 2.5em;
+  font-weight: 700;
+  margin: 0;
+  color: var(--t7-dark-gray);
+  line-height: 1.1;
+}
+.t7-job-title {
+  font-size: 1.2em;
+  font-weight: 500;
+  margin-top: 5px;
+  color: var(--t7-medium-gray);
+}
+
+/* Right Column Section Headers (Education, Work Experience) */
+.t7-right-header-box {
+  background-color: var(--t7-dark-gray);
+  color: white;
+  font-size: 1.3em;
+  font-weight: bold;
+  padding: 8px 15px;
+  margin-bottom: 25px;
+}
+
+/* Education Item */
+.t7-education-item {
+  margin-bottom: 40px;
+  line-height: 1.4;
+}
+.t7-edu-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--t7-dark-gray);
+  margin-bottom: 2px;
+  position: relative;
+  padding-left: 15px;
+}
+.t7-edu-title span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1.2em;
+  line-height: 1;
+  color: var(--t7-dark-gray);
+}
+.t7-edu-details {
+  font-size: 1em;
+  font-style: italic;
+  color: var(--t7-text-color);
+  margin-bottom: 2px;
+  margin-left: 15px;
+}
+.t7-edu-department {
+  font-size: 0.9em;
+  color: var(--t7-medium-gray);
+  margin-left: 15px;
+}
+
+/* Experience Items */
+.t7-experience-item {
+  margin-bottom: 30px;
+  line-height: 1.4;
+}
+.t7-exp-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--t7-dark-gray);
+  margin-bottom: 5px;
+  position: relative;
+  padding-left: 15px;
+}
+.t7-exp-title span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1.2em;
+  line-height: 1;
+  color: var(--t7-dark-gray);
+}
+.t7-exp-company-date {
+  font-size: 1em;
+  font-style: italic;
+  color: var(--t7-text-color);
+  margin-bottom: 10px;
+  margin-left: 15px;
+}
+.t7-exp-bullets {
+  list-style: none;
+  padding-left: 25px;
+  margin: 0;
+}
+.t7-exp-bullets li {
+  font-size: 0.95em;
+  color: var(--t7-text-color);
+  margin-bottom: 5px;
+}

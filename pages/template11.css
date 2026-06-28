@@ -1,0 +1,240 @@
+/* src/pages/template11.css (Enhanced Structure) */
+
+/* --- Configuration Variables --- */
+:root {
+  /* Retaining the original color scheme, but defining a clearer primary for text/borders */
+  --t11-primary-color: #007bff; /* A clean, professional blue */
+  --t11-secondary-color: #f0f8ff; /* Alice Blue/Light Background */
+  --t11-accent-light: #e6f0f5; /* Very subtle light blue for the header */
+  --t11-text-dark: #333;
+  --t11-text-medium: #555;
+  --t11-border-color: #ccc;
+  --t11-font-sans: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* --- General Layout --- */
+.template-11-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%; 
+  font-family: var(--t11-font-sans);
+  color: var(--t11-text-dark);
+  background-color: white; 
+  line-height: 1.5;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+/* --- HEADER AREA: Name, Title, Image --- */
+.t11-header-area {
+  display: flex;
+  /* Use a subtle background color for the top bar */
+  background-color: var(--t11-accent-light); 
+  padding: 40px 70px 20px 70px;
+  /* Simplify the clip-path to avoid overlap issues */
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+  position: relative;
+  align-items: center; /* Vertically center content */
+}
+
+.t11-profile-container {
+  flex-shrink: 0;
+  width: 120px; /* Slightly smaller photo for better space */
+  height: 120px;
+  margin-right: 40px;
+  /* Remove the translateY to prevent the photo from dipping too low */
+  transform: none; 
+}
+
+.t11-profile-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid white;
+  background-color: #eee; 
+  background-image: url('https://i.imgur.com/g8vBw0N.jpg'); 
+  background-size: cover;
+  background-position: center;
+}
+
+.t11-name-title {
+  flex-grow: 1;
+  padding-top: 0; /* Remove top padding */
+}
+
+.t11-name {
+  font-size: 2.8em; /* Larger, more dominant name */
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 0;
+  color: var(--t11-text-dark);
+}
+
+.t11-position-title {
+  font-size: 1.3em; /* Slightly larger title */
+  font-weight: 400;
+  color: var(--t11-text-medium);
+  margin: 5px 0 0 0;
+}
+
+/* --- MAIN CONTENT GRID --- */
+.t11-content-grid {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  /* Adjust top padding to remove the large gap caused by the old contact box margin */
+  padding: 20px 70px 50px 70px; 
+}
+
+/* --- LEFT COLUMN --- */
+.t11-left-column {
+  padding-right: 30px;
+  /* Add a subtle visual border to define the sidebar */
+  border-right: 1px solid #f0f0f0; 
+}
+
+/* --- CONTACT BOX (Relocated and Restyled for cleaner integration) --- */
+.t11-contact-box {
+  background-color: var(--t11-secondary-color);
+  padding: 20px 20px;
+  margin-top: 0; /* Important: Remove negative margin */
+  border-radius: 5px;
+  box-shadow: none; /* Remove box shadow for cleaner look */
+  z-index: 10;
+  width: 100%;
+  margin-bottom: 30px; /* Add margin below the contact box */
+}
+
+.t11-contact-item {
+  font-size: 0.9em; /* Slightly smaller text */
+  margin-bottom: 5px;
+  color: var(--t11-text-medium);
+}
+
+/* Icon Styling */
+.t11-contact-item span {
+  font-size: 1.1em;
+  color: var(--t11-primary-color); /* Use the professional blue accent */
+  margin-right: 15px;
+  width: 15px; 
+  text-align: center;
+}
+
+/* --- Section Styling (General) --- */
+.t11-section {
+  margin-bottom: 30px;
+}
+.t11-section-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--t11-text-dark);
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--t11-border-color);
+  letter-spacing: 1.5px; /* Increase letter spacing for titles */
+}
+
+/* Education */
+.t11-edu-item {
+  margin-bottom: 18px; /* Increase spacing */
+}
+.t11-edu-degree {
+  font-weight: bold; /* Make degree bold */
+  color: var(--t11-primary-color); /* Highlight degree with primary color */
+}
+.t11-edu-university {
+  font-size: 0.95em;
+  color: var(--t11-text-medium);
+  margin: 2px 0;
+}
+.t11-edu-years {
+  font-size: 0.9em;
+  color: var(--t11-text-medium);
+}
+.t11-hr-short {
+  display: none; /* Remove short separator line in education for cleaner look */
+}
+
+/* Skills/Language Lists */
+.t11-skills-list {
+  font-size: 0.95em;
+}
+.t11-skills-list li {
+  margin-bottom: 6px;
+}
+.t11-skills-list li::before {
+  color: var(--t11-primary-color); /* Use professional blue accent */
+}
+.t11-language-list {
+  font-size: 0.95em;
+  font-weight: 500;
+  color: var(--t11-text-dark);
+}
+
+/* --- RIGHT COLUMN --- */
+.t11-right-column {
+  padding-left: 30px;
+}
+
+/* About Me */
+.t11-about-content {
+  font-size: 1em; /* Slightly larger profile text */
+  line-height: 1.6;
+}
+
+/* Work Experience */
+.t11-experience-item {
+  margin-bottom: 30px; /* More spacing between jobs */
+}
+.t11-exp-date-range {
+  font-size: 0.9em;
+  font-weight: 500;
+  color: var(--t11-text-medium); /* Subtler date color */
+  margin: 0;
+  float: right; /* Align date range to the right */
+}
+.t11-exp-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--t11-primary-color); /* Highlight job title */
+  margin: 0;
+  display: block;
+}
+.t11-exp-company {
+  font-size: 1em;
+  font-style: normal; /* Remove italics for cleaner look */
+  font-weight: 500;
+  color: var(--t11-text-dark);
+  margin: 2px 0 10px 0;
+}
+.t11-exp-bullets {
+  font-size: 0.95em;
+}
+.t11-exp-bullets li {
+  margin-bottom: 4px;
+}
+.t11-exp-bullets li::before {
+  color: var(--t11-text-dark);
+}
+.t11-hr-light {
+  border-top: 1px solid var(--t11-border-color);
+  margin-top: 20px;
+}
+
+/* References */
+.t11-references-grid {
+  gap: 20px; /* Add gap between the two reference columns */
+}
+.t11-ref-name {
+  color: var(--t11-primary-color); /* Highlight reference name */
+}
+.t11-ref-title {
+  font-style: normal;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+.t11-ref-phone span,
+.t11-ref-email span {
+  color: var(--t11-primary-color); /* Highlight the label */
+}

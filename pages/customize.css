@@ -1,0 +1,308 @@
+/* --- CSS VARIABLE DEFINITION --- */
+:root { 
+    --accent-color: #3182ce; 
+    --text-color: #2d3748;
+    --border-color: #cbd5e0;
+    --light-bg: #f7fafc;
+}
+
+/* --- General Layout --- */
+.customize-container {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-bg);
+}
+
+/* ========================================================= */
+/* --- FORM SECTION STYLING (New Look) --- */
+/* ========================================================= */
+.form-section {
+    width: 35%;
+    min-width: 350px;
+    padding: 2rem;
+    background-color: #fff;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    border-right: 4px solid var(--accent-color);
+}
+.form-section h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    color: var(--text-color);
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--accent-color);
+}
+
+/* Form Input Group Styling */
+form { 
+    display: flex; 
+    flex-direction: column; 
+}
+.input-group { 
+    margin-bottom: 1.5rem;
+}
+label { 
+    display: block; 
+    margin-bottom: 0.5rem;
+    font-weight: 700; 
+    color: var(--text-color); 
+    font-size: 0.95rem; 
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+input, textarea {
+    width: 100%; 
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color); 
+    border-radius: 8px;
+    font-size: 1rem; 
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out; 
+    background-color: #fcfcfc;
+}
+input:focus, textarea:focus { 
+    border-color: var(--accent-color);
+    outline: none; 
+    box-shadow: 0 0 0 2px var(--accent-color); 
+    background-color: #fff;
+}
+textarea { 
+    resize: vertical; 
+    min-height: 100px; 
+}
+
+/* Color Selector Styling */
+.color-selector { 
+    margin-bottom: 2rem; 
+    padding-bottom: 1rem; 
+    border-bottom: 1px dashed var(--border-color); 
+}
+.color-options { 
+    display: flex; 
+    gap: 1.2rem; 
+    margin-top: 0.8rem; 
+}
+.color-swatch {
+    width: 35px;
+    height: 35px; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    transition: transform 0.2s, box-shadow 0.2s; 
+    border: 2px solid #fff;
+}
+.color-swatch:hover { transform: scale(1.15); }
+.color-swatch.active { 
+    transform: scale(1.2); 
+    box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--accent-color); 
+}
+
+/* Download Button Styling */
+.download-btn {
+    color: white; 
+    padding: 1rem 1.5rem; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    margin-top: 2rem; 
+    font-size: 1.2rem; 
+    font-weight: 700; 
+    transition: all 0.2s; 
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+    box-shadow: 0 6px 0 var(--accent-color);
+}
+.download-btn:hover { 
+    opacity: 0.9; 
+    transform: translateY(-2px); 
+    box-shadow: 0 8px 0 var(--accent-color);
+}
+.download-btn:active { 
+    box-shadow: 0 2px 0 var(--accent-color) !important; 
+    transform: translateY(4px);
+}
+
+/* ========================================================= */
+/* --- PREVIEW SECTION STYLING (PDF Stable Layout) --- */
+/* ========================================================= */
+
+.preview-section { flex-grow: 1; padding: 2rem; background-color: #e2e8f0; overflow-y: auto; }
+.preview-section h2 { font-size: 1.5rem; margin-bottom: 1.5rem; color: #1a202c; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+
+.resume-preview {
+    width: 8.5in; 
+    height: 11in; 
+    min-height: 11in; 
+    background-color: white;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    color: var(--text-color);
+    font-size: 10.5pt;
+    box-sizing: border-box;
+    position: relative; 
+    padding: 0.3in 0.75in;
+    overflow: hidden; 
+}
+
+.sidebar-background-live {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    /* Aligns to the right of the left margin (0.75in) */
+    right: 0.75in; 
+    /* This width ensures the color covers the 30% sidebar cell plus the space between columns */
+    width: 3.1in; /* This should be roughly 30% of 8.5in - (0.75in*2) */
+    background-color: var(--accent-color);
+    opacity: 0.1;
+    z-index: 1; 
+    display: block; 
+}
+/* CRITICAL FIX: Use a pseudo-element for the sidebar background */
+.resume-preview::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0.75in; 
+    width: 3.1in; /* Adjusted width to match sidebar cell visually */
+    background-color: var(--accent-color);
+    opacity: 0.1;
+    z-index: 1; 
+    display: block; 
+}
+
+/* CSS Table Structure for Stability */
+.two-column-table-layout {
+    display: table; 
+    width: 100%;
+    height: 100%; 
+    table-layout: fixed; 
+    position: relative; 
+    z-index: 2; 
+}
+
+/* Main Content Cell */
+.main-content-cell {
+    display: table-cell;
+    width: 70%; 
+    padding-right: 0.4in;
+    vertical-align: top;
+    background-color: white; 
+}
+
+/* Sidebar Cell */
+.sidebar-cell {
+    display: table-cell;
+    width: 30%; 
+    padding: 0.3in 0.2in;
+    vertical-align: top;
+    background-color: transparent !important; 
+}
+
+/* Resume Content Styling */
+.resume-header h1 { font-size: 24pt; font-weight: 800; margin: 0; color: #1a202c; letter-spacing: -0.5px; }
+.contact-info-line { font-size: 10pt; margin: 0.1rem 0 0.2in 0; color: #4a5568; }
+.summary-text { border-top: 1px solid #cbd5e0; padding-top: 0.1in; }
+.section-title { font-size: 13pt; font-weight: 700; border-bottom: 2px solid var(--accent-color); padding-bottom: 0.1in; margin-top: 0.3in; margin-bottom: 0.15in; color: #1a202c; }
+.resume-line { font-weight: 600; margin: 0.15rem 0 0.2rem 0; line-height: 1.3; }
+.resume-bullet { margin: 0; line-height: 1.2; position: relative; padding-left: 0.7rem; font-size: 10pt; color: #4a5568; }
+.resume-bullet::before { content: "•"; position: absolute; left: 0; top: 0; font-weight: bold; color: var(--accent-color); font-size: 12pt; }
+.sidebar-title { font-size: 12pt; font-weight: 700; border-bottom: 1px solid currentColor; padding-bottom: 0.1in; margin-bottom: 0.2in; margin-top: 0; color: var(--accent-color); }
+.skills-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.4in; }
+.skill-tag { background-color: white; color: #1a202c; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; }
+
+
+/* ========================================================= */
+/* --- CRITICAL PDF STABILITY FIX: Print/PDF Setup --- */
+/* ========================================================= */
+
+.resume-preview.pdf-stable-layout {
+    height: auto !important; 
+    min-height: auto !important; 
+    overflow: visible !important;
+}
+
+@media print {
+    /* HACK: Remove pseudo-element for PDF. Print Media will correctly render the cell background. */
+    .resume-preview::after {
+        content: none !important;
+        display: none !important;
+    }
+    
+    /* Re-apply the background color directly to the cell for PDF stability */
+    .sidebar-cell {
+        background-color: var(--accent-color) !important; 
+        opacity: 0.1 !important;
+        -webkit-print-color-adjust: exact; 
+        color-adjust: exact;
+    }
+
+    .resume-preview {
+        -webkit-print-color-adjust: exact; 
+        color-adjust: exact;
+        position: static !important;
+    }
+    
+    /* Page Break Avoidance */
+    section, .experience-list > *, .education-list > * {
+        page-break-inside: avoid !important;
+    }
+    .section-title, .resume-header {
+        page-break-after: avoid !important;
+    }
+}
+
+/* --- Mobile adjustments --- */
+@media (max-width: 768px) {
+    .customize-container { flex-direction: column; }
+    .form-section, .preview-section { width: 100%; min-width: unset; padding: 1rem; }
+    .resume-preview { width: 100%; height: auto; min-height: auto; padding: 1rem; }
+    .two-column-table-layout, .main-content-cell, .sidebar-cell { display: block; width: 100%; }
+    .main-content-cell { padding-right: 0; margin-bottom: 1.5rem; }
+    .sidebar-cell { padding: 1rem; height: auto; background-color: var(--accent-color) !important; opacity: 0.1 !important; }
+    .resume-preview::after { display: none; }
+}
+
+.resume-preview {
+  background: #ffffff;
+  width: 800px;
+  padding: 24px;
+  color: #000;
+  overflow: visible; /* prevents clipping */
+  font-family: 'Times New Roman', serif;
+  margin: 0 auto;
+}
+
+/* Overlay while generating PDF */
+.pdf-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(17, 24, 39, 0.85);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

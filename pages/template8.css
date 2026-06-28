@@ -1,0 +1,228 @@
+/* src/pages/template8.css */
+
+/* --- Configuration Variables --- */
+:root {
+  --t8-left-bg: #e8d0c2; /* Light Peach/Brown for the left column */
+  --t8-text-dark: #3a3a3a; /* Dark text color */
+  --t8-text-medium: #707070; /* Medium gray text color */
+  --t8-accent: #b09080; /* Muted Brown/Rose for accents */
+  --t8-font-serif: 'Times New Roman', serif;
+}
+
+/* --- General Layout --- */
+.template-8-layout {
+  display: grid;
+  grid-template-columns: 35% 65%; /* Left column smaller than right */
+  width: 100%;
+  min-height: 100%; 
+  font-family: var(--t8-font-serif);
+  color: var(--t8-text-dark);
+  background-color: white; 
+  line-height: 1.4;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- LEFT COLUMN --- */
+.t8-left-column {
+  background-color: var(--t8-left-bg);
+  padding: 0 30px 40px 30px;
+  color: var(--t8-text-dark);
+}
+
+/* Photo Box */
+.t8-photo-container {
+  padding: 50px 0 30px 0;
+}
+.t8-photo-box {
+  width: 150px;
+  height: 150px;
+  background-color: white;
+  margin-left: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.9em;
+  color: var(--t8-text-medium);
+}
+
+/* Contact, Skills, Interests Sections */
+.t8-section {
+  margin-bottom: 25px;
+}
+.t8-section-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: var(--t8-text-dark);
+  text-transform: uppercase;
+}
+
+/* Contact Details FIX: Added span to style emoji/icon placeholder */
+.t8-contact p {
+  font-size: 0.9em;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  color: var(--t8-text-dark);
+}
+.t8-contact span { /* Style the emoji container */
+  color: var(--t8-accent);
+  margin-right: 10px;
+  font-size: 1.1em; 
+  line-height: 1; /* Helps vertically align the emoji/text */
+}
+
+.t8-horizontal-rule {
+  border-top: 1px solid var(--t8-accent);
+  margin: 20px 0;
+  width: 90%;
+}
+
+/* Skills List */
+.t8-skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.95em;
+}
+.t8-skills-list li {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+}
+.t8-bullet {
+  color: var(--t8-accent);
+  font-size: 1.2em;
+  line-height: 0;
+  margin-right: 8px;
+}
+
+/* Interests Grid */
+.t8-hobby-grid {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  width: 80%;
+}
+.t8-hobby-item {
+  text-align: center;
+  font-size: 0.9em;
+  color: var(--t8-text-dark);
+}
+.t8-hobby-icon { /* Style the emoji container */
+  font-size: 1.5em;
+  /* Emojis will ignore the color property, but we keep it for consistency */
+  color: var(--t8-accent); 
+  margin-bottom: 5px;
+  display: block;
+  line-height: 1;
+}
+
+
+/* --- RIGHT COLUMN --- */
+.t8-right-column {
+  padding: 50px 50px 40px 40px;
+}
+
+/* Name and Profile */
+.t8-header {
+  margin-bottom: 30px;
+}
+.t8-name {
+  font-size: 2.8em;
+  font-weight: 700;
+  margin: 0;
+  color: var(--t8-text-dark);
+  line-height: 1.1;
+}
+.t8-position-title {
+  font-size: 1.3em;
+  font-weight: 500;
+  margin-top: 5px;
+  color: var(--t8-text-medium);
+}
+.t8-profile-summary {
+  font-size: 1em;
+  color: var(--t8-text-medium);
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+.t8-spacer {
+  margin-top: 40px;
+}
+
+/* Main Section Titles (Education, Work Experience) */
+.t8-main-section-title {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: var(--t8-text-dark);
+  margin-bottom: 20px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--t8-accent);
+}
+
+/* Education Items */
+.t8-education-item {
+  margin-bottom: 20px;
+}
+.t8-edu-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--t8-text-dark);
+  margin-bottom: 3px;
+}
+.t8-edu-details {
+  font-size: 1em;
+  color: var(--t8-text-medium);
+  margin-bottom: 3px;
+}
+.t8-edu-years {
+  font-size: 0.9em;
+  font-style: italic;
+  color: var(--t8-accent);
+}
+
+/* Experience Items (Split into two columns) */
+.t8-experience-item {
+  display: flex;
+  margin-bottom: 30px;
+}
+.t8-exp-left {
+  flex: 0 0 100px; /* Fixed width for the date/duration column */
+  padding-right: 20px;
+  text-align: right;
+  border-right: 1px solid #ccc;
+}
+.t8-exp-years {
+  font-size: 1em;
+  font-weight: bold;
+  color: var(--t8-accent);
+  line-height: 1.2;
+}
+.t8-exp-duration {
+  font-size: 0.9em;
+  color: var(--t8-text-medium);
+  margin-top: 2px;
+}
+
+.t8-exp-right {
+  flex: 1;
+  padding-left: 20px;
+}
+.t8-exp-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--t8-text-dark);
+  margin-bottom: 3px;
+}
+.t8-exp-company {
+  font-size: 1em;
+  color: var(--t8-text-medium);
+  margin-bottom: 8px;
+}
+.t8-exp-description {
+  font-size: 0.95em;
+  color: var(--t8-text-medium);
+  line-height: 1.5;
+}

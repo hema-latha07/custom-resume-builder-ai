@@ -1,0 +1,278 @@
+/* src/pages/coverletter.css */
+
+/* --- CSS VARIABLES FOR THEME COLORS --- */
+:root {
+    --color-dark-bg: #111827;
+    --color-card-bg: #1f2937;
+    --color-card-border: #374151;
+    --color-text-light: #f3f4f6;
+    --color-text-dim: #9ca3af;
+    --color-neon-pink: #ec4899;
+    --color-neon-blue: #3b82f6;
+}
+
+/* ------------------------------------------- */
+/* 1. PAGE & LAYOUT STYLES */
+/* ------------------------------------------- */
+
+.clg-page-container {
+    min-height: 100vh;
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-light);
+    padding: 2rem;
+    font-family: Arial, sans-serif;
+}
+
+.clg-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.clg-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+/* Neon Gradient Title Effect */
+.clg-title-text {
+    background: linear-gradient(to right, var(--color-neon-pink), var(--color-neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.clg-subtitle {
+    color: var(--color-text-dim);
+    margin-top: 0.5rem;
+    
+    /* Ensure subtitle is centered */
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.clg-main-grid {
+    max-width: 72rem;
+    margin: 0 auto;
+    display: grid;
+    /* Default: Single column for mobile */
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+    /* Set grid ratio to 45fr 55fr for desktop view.
+       This puts the first element (Form) on the left at 45% width,
+       and the second element (Preview) on the right at 55% width. */
+    .clg-main-grid {
+        grid-template-columns: 45fr 55fr;
+    }
+}
+
+/* ------------------------------------------- */
+/* 2. CARD/CONTAINER STYLES */
+/* ------------------------------------------- */
+
+.clg-card {
+    padding: 1.5rem;
+    background-color: var(--color-card-bg);
+    border-radius: 0.5rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2); 
+    border: 1px solid var(--color-card-border);
+}
+
+.clg-card h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-light);
+    /* Default is left-aligned */
+}
+
+/* Centers the header text for the Preview card only */
+.clg-preview-header {
+    text-align: center;
+}
+
+/* ------------------------------------------- */
+/* 3. INPUT / FORM STYLES */
+/* ------------------------------------------- */
+
+.clg-input-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.clg-form-control,
+.clg-form-control-textarea,
+.clg-form-control-select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-card-border);
+    border-radius: 0.25rem;
+    background-color: var(--color-card-bg);
+    color: var(--color-text-light);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none; 
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.clg-form-control::placeholder,
+.clg-form-control-textarea::placeholder {
+    color: var(--color-text-dim);
+}
+
+/* Neon Focus Effect */
+.clg-form-control:focus,
+.clg-form-control-textarea:focus,
+.clg-form-control-select:focus {
+    outline: none;
+    border-color: var(--color-neon-pink);
+    box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.5);
+}
+
+.clg-label {
+    display: block;
+    color: var(--color-text-light);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+/* ------------------------------------------- */
+/* 4. BUTTON STYLES */
+/* ------------------------------------------- */
+
+/* Primary Gradient Button (Generate) */
+.clg-btn-primary {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    font-weight: bold;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: opacity 0.2s;
+    background: linear-gradient(to right, #db2777, #2563eb);
+}
+
+.clg-btn-primary:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.clg-btn-primary:disabled {
+    background-color: #6b7280;
+    color: #d1d5db;
+    cursor: not-allowed;
+}
+
+/* Action Buttons (Download/Copy) */
+.clg-btn-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.clg-btn-pdf,
+.clg-btn-copy {
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.15);
+}
+
+.clg-btn-pdf {
+    background-color: var(--color-neon-blue);
+}
+.clg-btn-pdf:hover {
+    background-color: #1d4ed8;
+}
+
+.clg-btn-copy {
+    background-color: #4b5563;
+}
+.clg-btn-copy:hover {
+    background-color: #374151;
+}
+
+/* ------------------------------------------- */
+/* 5. PREVIEW STYLES (PDF Rendering Structure) */
+/* ------------------------------------------- */
+
+.clg-preview-area {
+    /* Sets the visible box size for the browser view */
+    padding: 1.25rem;
+    border: 1px solid var(--color-card-border);
+    border-radius: 0.25rem;
+    background-color: var(--color-card-bg);
+    
+    /* Allows scrolling for long letters in the browser, but gives it more height */
+    overflow-y: auto; 
+    max-height: 550px; /* Increased max-height */
+}
+
+/* Styles for the inner content container (used for PDF export) */
+.clg-preview-textarea-display {
+    width: 100%;
+    
+    /* FIX: Add generous padding to create document margins for alignment and space */
+    padding: 2rem; 
+    
+    font-size: 0.95rem; /* Slightly larger text for readability */
+    line-height: 1.8; /* Increased line height for better spacing */
+    color: #000000; /* Set text color to black for better contrast in final PDF */
+    background-color: #ffffff; /* Set background to white for final PDF */
+    font-family: 'Times New Roman', serif;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5); /* Adds a subtle shadow to mimic a physical document */
+    min-height: 400px; /* Ensure a minimum document appearance */
+}
+
+/* Styles for individual paragraph elements rendered via the split('\n') method */
+.clg-preview-paragraph {
+    margin-bottom: 1.25em; /* Increased space between paragraphs */
+    white-space: pre-wrap; /* Ensures line breaks are respected */
+}
+
+
+.clg-placeholder {
+    color: var(--color-text-dim);
+    font-style: italic;
+    text-align: center;
+    padding: 5rem 0;
+}
+/* ------------------------------------------- */
+/* ✅ FIX: INPUT TEXT VISIBILITY ON DARK BACKGROUND */
+/* ------------------------------------------- */
+
+/* Ensure the input background and text color are properly visible */
+.clg-form-control,
+.clg-form-control-textarea,
+.clg-form-control-select {
+  background-color: #111827 !important; /* Darker background */
+  color: #f3f4f6 !important;            /* Light text color */
+}
+
+/* Placeholder should stay dimmed, not vanish */
+.clg-form-control::placeholder,
+.clg-form-control-textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Focus glow for typing effect */
+.clg-form-control:focus,
+.clg-form-control-textarea:focus,
+.clg-form-control-select:focus {
+  border-color: #ec4899 !important;
+  box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.5);
+  background-color: #1f2937 !important; /* Slightly lighter focus background */
+}
+

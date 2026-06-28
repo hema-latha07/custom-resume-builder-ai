@@ -1,0 +1,247 @@
+/* src/pages/template12.css */
+
+/* --- Configuration Variables --- */
+:root {
+  --t12-primary-color: #555; /* Dark text/headers */
+  --t12-accent-color: #f7e0e0; /* Blush Pink Background */
+  --t12-accent-dark: #cc9999; /* Darker Pink/Red for accents */
+  --t12-text-dark: #333;
+  --t12-text-medium: #666;
+  --t12-font-sans: 'Arial', sans-serif;
+}
+
+/* --- General Layout --- */
+.template-12-layout {
+  width: 100%;
+  min-height: 100%; 
+  font-family: var(--t12-font-sans);
+  color: var(--t12-text-dark);
+  background-color: white; 
+  line-height: 1.5;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- HEADER AREA: Name, Title, and Photo --- */
+.t12-header-photo-area {
+  display: flex;
+  padding: 40px 70px 20px 70px; /* Top padding and side padding */
+  align-items: flex-start;
+  position: relative;
+}
+
+.t12-photo-container {
+  flex-shrink: 0;
+  width: 160px;
+  height: 160px;
+  margin-right: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 5px white, 0 0 0 6px var(--t12-accent-color); /* Subtle border effect */
+}
+
+.t12-profile-image {
+  width: 100%;
+  height: 100%;
+  /* Placeholder image style */
+  background-image: url('https://i.imgur.com/g8vBw0N.jpg'); 
+  background-size: cover;
+  background-position: center;
+}
+
+.t12-name-about-me {
+  flex-grow: 1;
+}
+
+.t12-name {
+  font-size: 1.8em;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+  color: var(--t12-primary-color);
+}
+
+/* --- ABOUT ME Section (Integrated under the name) --- */
+.t12-about-me {
+  margin-top: 20px;
+  background-color: var(--t12-accent-color); /* Blush pink background */
+  padding: 15px 25px;
+  border-radius: 5px;
+  /* Creates the subtle triangle effect */
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 15% 100%, 0% 85%); 
+}
+
+.t12-about-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--t12-primary-color);
+  margin-bottom: 5px;
+}
+
+.t12-about-content {
+  font-size: 0.95em;
+  line-height: 1.6;
+  color: var(--t12-text-medium);
+  white-space: pre-wrap;
+}
+
+/* --- MAIN CONTENT GRID --- */
+.t12-content-grid {
+  display: grid;
+  grid-template-columns: 30% 70%; /* Left column smaller, right column larger */
+  padding: 0 70px 50px 70px;
+}
+
+/* --- LEFT COLUMN --- */
+.t12-left-column {
+  padding-right: 30px;
+}
+
+/* --- Section Titles (Left Column) --- */
+.t12-section-title {
+  font-size: 1em;
+  font-weight: bold;
+  color: var(--t12-primary-color);
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--t12-accent-dark);
+  letter-spacing: 1px;
+}
+
+/* Contact */
+.t12-contact-item {
+  font-size: 0.95em;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  color: var(--t12-text-medium);
+}
+.t12-contact-item span {
+  font-size: 1.1em;
+  color: var(--t12-accent-dark);
+  margin-right: 15px;
+  width: 15px;
+  text-align: center;
+}
+
+/* Skills/Language Lists */
+.t12-skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.95em;
+  color: var(--t12-text-medium);
+}
+.t12-skills-list li {
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 15px;
+}
+.t12-skills-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--t12-accent-dark);
+  font-weight: bold;
+}
+.t12-language-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.95em;
+  color: var(--t12-text-medium);
+}
+.t12-language-list li {
+  margin-bottom: 5px;
+}
+
+
+/* --- RIGHT COLUMN --- */
+
+/* Accent Title Container (Education and Experience) */
+.t12-section-title-accent {
+  background-color: var(--t12-accent-color);
+  padding: 10px 20px;
+  margin: 0 0 20px -20px; /* Pulls the block left slightly */
+  /* Creates the slanted edge */
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%); 
+}
+.t12-section-title-accent h3 {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--t12-primary-color);
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* Education Items */
+.t12-edu-item {
+  margin-bottom: 20px;
+  position: relative;
+  padding-left: 15px;
+}
+.t12-edu-item::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--t12-accent-dark);
+  border-radius: 50%;
+}
+.t12-edu-level {
+  font-size: 1em;
+  font-weight: bold;
+  color: var(--t12-primary-color);
+  margin: 0;
+}
+.t12-edu-school {
+  font-weight: normal;
+}
+.t12-edu-years {
+  font-size: 0.9em;
+  color: var(--t12-text-medium);
+  margin: 3px 0 0 0;
+}
+.t12-edu-years span {
+  color: var(--t12-accent-dark);
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+
+/* Experience Items */
+.t12-experience-item {
+  margin-bottom: 20px;
+  position: relative;
+  padding-left: 15px;
+}
+.t12-experience-item::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--t12-accent-dark);
+  border-radius: 50%;
+}
+.t12-exp-company-date {
+  font-size: 1em;
+  font-weight: 500;
+  color: var(--t12-primary-color);
+  margin: 0;
+}
+.t12-exp-company-date span,
+.t12-exp-position span {
+  color: var(--t12-accent-dark);
+  font-weight: bold;
+  margin-right: 5px;
+}
+.t12-exp-position {
+  font-size: 0.95em;
+  color: var(--t12-text-medium);
+  margin: 3px 0 0 0;
+}
