@@ -1,3 +1,17 @@
+This repository features a dynamic, full-stack Customized Resume Builder web application designed to simplify and elevate the resume creation process. Built using React for a highly interactive frontend and backed by a MySQL database, this platform provides users with full creative control over their professional portfolios.  
+
+The application focuses on flexibility, automation, and a seamless user experience through its key components:
+
+Customized Resume Builder: Enables users to build, structure, and fully customize their own resumes from scratch with real-time editing features.
+
+Pre-designed Templates: Offers a collection of ready-to-use, professional templates that users can instantly adopt, modify, and tailor to their target industry.
+
+Instant Downloads: Features a smooth functional workflow allowing users to effortlessly download their final resumes as polished, print-ready PDFs.
+
+AI Cover Letter Generator: Includes a dedicated generation page where users input specific career details, prompting an AI engine to instantly generate customized cover letters tailored to their inputs.
+
+Tech Stack: React, JavaScript (ES6+), MySQL, Node.js, Express, HTML5, CSS3/Tailwind CSS.
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
